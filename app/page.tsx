@@ -1,40 +1,54 @@
-"use client";
-
-import Header from "@/components/Header";
+import Link from "next/link";
+import { Calendar } from "lucide-react";
 import Hero from "@/components/Hero";
 import TreatmentCard from "@/components/TreatmentCard";
-
-import IljaBio from "@/components/IljaBio";
-import Footer from "@/components/ui/Footer";
+import SectionHeading from "@/components/SectionHeading";
+import FadeIn from "@/components/FadeIn";
+import WelcomeToast from "@/components/WelcomeToast";
 import { treatments } from "@/data/treatments";
 
 export default function PedicureMenu() {
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-stone-50 via-green-50/20 to-stone-50">
-      {/* Fixed flower background */}
-      <div className="hidden md:block fixed inset-0 pointer-events-none z-0 bg-[url('/images/flower.png')] bg-no-repeat bg-left-bottom md:bg-flower-md lg:bg-flower-lg" aria-hidden />
-      <Header />
-
-      <main className="max-w-4xl mx-auto relative z-10 px-4 md:px-8 pb-4">
+    <>
+      <main className="max-w-4xl mx-auto relative z-10 px-4 md:px-8 pb-[calc(2.5rem+env(safe-area-inset-bottom))] md:pb-14">
         <Hero />
 
-        <h2 className="text-green-700 text-lg md:text-xl font-semibold text-center mt-8 mb-2">
-          Onze Behandelingen
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {treatments.map((treatment, index) => (
-            <TreatmentCard
-              key={treatment.title}
-              treatment={treatment}
-              index={index}
+        <section aria-labelledby="behandelingen-heading">
+          {/* One gate for heading + grid: on load the above-fold cards appear
+              together with their heading, after the hero — below-fold cards
+              still reveal individually on scroll */}
+          <FadeIn delay={0.3}>
+            <SectionHeading
+              id="behandelingen-heading"
+              title="Mijn behandelingen"
+              className="mt-12 md:mt-14 mb-6 md:mb-8"
             />
-          ))}
 
-        </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+              {treatments.map((treatment, index) => (
+                <TreatmentCard
+                  key={treatment.title}
+                  treatment={treatment}
+                  index={index}
+                />
+              ))}
+            </div>
+          </FadeIn>
 
-        <Footer />
-        <IljaBio />
+          {/* Booking CTA — the natural next step after the prices */}
+          <FadeIn delay={0.1} className="text-center mt-10">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 rounded-full bg-green-800 text-white text-base shadow-md hover:bg-green-700 hover:shadow-lg transition-all duration-300 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2"
+            >
+              <Calendar className="w-4 h-4" aria-hidden />
+              Maak een afspraak
+            </Link>
+          </FadeIn>
+        </section>
       </main>
-    </div>
+
+      <WelcomeToast />
+    </>
   );
 }

@@ -1,3 +1,10 @@
+import { treatments } from "@/data/treatments"
+
+// "€ 22,50" -> "22.50"
+function toSchemaPrice(price: string): string {
+  return price.replace(/[^\d,]/g, "").replace(",", ".")
+}
+
 export default function SchemaOrg() {
   const businessSchema = {
     "@context": "https://schema.org",
@@ -26,6 +33,7 @@ export default function SchemaOrg() {
       latitude: 52.388352,
       longitude: 4.640375,
     },
+    hasMap: "https://www.google.com/maps?cid=15838095679361605536",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -37,9 +45,9 @@ export default function SchemaOrg() {
     employee: {
       "@type": "Person",
       name: "Ilja",
-      jobTitle: "Pedicure Specialist",
+      jobTitle: "Pedicure",
       description:
-        "Pedicure specialist met 33 jaar ervaring in de tandheelkunde. Opgeleid bij Kollaart in Haarlem.",
+        "Pedicure, opgeleid bij Kollaart in Haarlem. Na 33 jaar tandheelkunde omgeschoold tot pedicure.",
     },
     contactPoint: {
       "@type": "ContactPoint",
@@ -59,52 +67,21 @@ export default function SchemaOrg() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Pedicure Behandelingen",
-      itemListElement: [
-        {
+      // Derived from data/treatments.ts so prices can never drift from the site
+      itemListElement: treatments
+        .filter((t) => t.currentPrice)
+        .map((t) => ({
           "@type": "Offer",
-          name: "Pedicure Behandeling",
-          description:
-            "Voeten desinfecteren, nagels knippen, nagels frezen, eelt verwijderen",
-          price: "35.00",
+          price: toSchemaPrice(t.currentPrice!),
           priceCurrency: "EUR",
-        },
-        {
-          "@type": "Offer",
-          name: "Scrub en Masker",
-          description:
-            "In combinatie met de pedicure behandeling, ideaal bij zeer droge voeten",
-          price: "10.00",
-          priceCurrency: "EUR",
-          duration: "PT20M",
-        },
-        {
-          "@type": "Offer",
-          name: "Spa Behandeling",
-          description:
-            "Pedicure behandeling, voetbad met badzout, scrub, masker en massage",
-          price: "70.00",
-          priceCurrency: "EUR",
-          duration: "PT75M",
-        },
-        {
-          "@type": "Offer",
-          name: "Likdoorn Verwijderen",
-          price: "12.50",
-          priceCurrency: "EUR",
-        },
-        {
-          "@type": "Offer",
-          name: "Gellak (voeten)",
-          price: "30.00",
-          priceCurrency: "EUR",
-        },
-        {
-          "@type": "Offer",
-          name: "Nagelbeugel",
-          price: "22.50",
-          priceCurrency: "EUR",
-        },
-      ],
+          itemOffered: {
+            "@type": "Service",
+            name: t.title,
+            ...(t.description || t.details
+              ? { description: t.description ?? t.details!.join(", ") }
+              : {}),
+          },
+        })),
     },
   }
 
@@ -117,7 +94,7 @@ export default function SchemaOrg() {
         name: "Wat kost een pedicure behandeling in Haarlem?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Een pedicure behandeling bij Praktijk aan de Dijk kost €35. Een uitgebreide spa behandeling (75 minuten) kost €70. Vanaf 1 juli 2026 gelden nieuwe prijzen.",
+          text: "Een pedicure behandeling bij Praktijk aan de Dijk kost €38. Een uitgebreide spa behandeling (75 minuten) kost €75.",
         },
       },
       {

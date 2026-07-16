@@ -2,7 +2,6 @@ export interface Treatment {
   title: string;
   time?: string;
   currentPrice?: string;
-  newPrice?: string;
   details?: string[];
   description?: string;
   note?: string;
@@ -12,8 +11,7 @@ export interface Treatment {
 export const treatments: Treatment[] = [
   {
     title: "Pedicure Behandeling",
-    currentPrice: "€ 35",
-    newPrice: "€ 38",
+    currentPrice: "€ 38",
     image: "/images/pedicure.webp",
     details: [
       "Voeten desinfecteren",
@@ -25,8 +23,7 @@ export const treatments: Treatment[] = [
   {
     title: "Spa Behandeling",
     time: "75 minuten",
-    currentPrice: "€ 70",
-    newPrice: "€ 75",
+    currentPrice: "€ 75",
     image: "/images/pedicure_spa_behandeling.jpg",
     details: [
       "Pedicure behandeling",
@@ -39,8 +36,7 @@ export const treatments: Treatment[] = [
   {
     title: "Scrub + Masker",
     time: "20 minuten",
-    currentPrice: "€ 10",
-    newPrice: "€ 13",
+    currentPrice: "€ 13",
     image: "/images/pedicure_scrub_masker.webp",
     description: "In combinatie met de pedicure behandeling, ideaal bij zeer droge voeten",
   },
@@ -52,14 +48,12 @@ export const treatments: Treatment[] = [
   },
   {
     title: "Likdoorn Verwijderen",
-    currentPrice: "€ 12,50",
-    newPrice: "€ 15",
+    currentPrice: "€ 15",
     note: "Losse behandeling",
   },
   {
     title: "Nagelbeugel",
-    currentPrice: "€ 20",
-    newPrice: "€ 22,50",
+    currentPrice: "€ 22,50",
     note: "Losse behandeling",
   },
 ];

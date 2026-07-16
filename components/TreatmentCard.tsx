@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import type { Treatment } from "@/data/treatments";
 import { Sparkles } from "lucide-react";
+import { DUR, EASE, VIEWPORT } from "@/lib/motion";
 
 interface TreatmentCardProps {
   treatment: Treatment;
@@ -11,26 +12,24 @@ interface TreatmentCardProps {
 }
 
 export default function TreatmentCard({ treatment, index }: TreatmentCardProps) {
-  const hasNewPrice = treatment.newPrice && treatment.newPrice !== treatment.currentPrice;
-
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 25 }}
+    <motion.article
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, delay: index * 0.08, ease: "easeOut" }}
+      viewport={VIEWPORT}
+      transition={{ duration: DUR.base, ease: EASE, delay: (index % 2) * 0.1 }}
       className="group relative h-full"
     >
-      <div className="relative h-full flex flex-col bg-white/60 backdrop-blur-sm border border-green-200/60 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:bg-white/80 transition-all duration-300">
+      <div className="relative h-full flex flex-col bg-white/60 backdrop-blur-sm border border-green-100 rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-lg hover:bg-white/80 hover:-translate-y-0.5 transition-[background-color,box-shadow,transform] duration-300 ease-out">
         {/* Treatment image */}
         {treatment.image && (
-          <div className="relative w-full h-36 md:h-44 overflow-hidden">
+          <div className="relative w-full h-40 md:h-44 overflow-hidden">
             <Image
               src={treatment.image}
-              alt={`${treatment.title} - Pedicure Haarlem Noord`}
+              alt={`${treatment.title} bij Praktijk aan de Dijk`}
               fill
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
-              sizes="(max-width: 672px) 100vw, 672px"
+              className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+              sizes="(min-width: 768px) 408px, 100vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-white/20 to-transparent" />
           </div>
@@ -39,19 +38,21 @@ export default function TreatmentCard({ treatment, index }: TreatmentCardProps) 
         <div className="p-6 flex flex-col flex-1">
           {/* Title bar */}
           <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="h-px bg-gradient-to-r from-transparent via-green-400/50 to-transparent flex-1" />
-            <h2 className="text-green-800 font-semibold text-lg md:text-xl whitespace-nowrap flex items-center gap-2">
-              {treatment.title === "Spa Behandeling" && (
-                <Sparkles className="w-4 h-4 text-green-400" />
-              )}
-              {treatment.title}
+            <div className="h-px bg-gradient-to-r from-transparent via-green-400/50 to-transparent flex-1 min-w-4" />
+            <h3 className="text-green-800 font-semibold text-lg md:text-xl text-center">
+              <span className="inline-flex items-center gap-2">
+                {treatment.title === "Spa Behandeling" && (
+                  <Sparkles className="w-4 h-4 text-green-400 shrink-0" aria-hidden />
+                )}
+                {treatment.title}
+              </span>
               {treatment.time && (
-                <span className="text-green-500 text-sm font-normal">
-                  ({treatment.time})
+                <span className="block text-green-600 text-sm font-normal mt-0.5">
+                  {treatment.time}
                 </span>
               )}
-            </h2>
-            <div className="h-px bg-gradient-to-r from-transparent via-green-400/50 to-transparent flex-1" />
+            </h3>
+            <div className="h-px bg-gradient-to-r from-transparent via-green-400/50 to-transparent flex-1 min-w-4" />
           </div>
 
           {/* Details list */}
@@ -75,26 +76,22 @@ export default function TreatmentCard({ treatment, index }: TreatmentCardProps) 
 
           {/* Note */}
           {treatment.note && (
-            <p className="text-green-500 text-sm text-center italic">
+            <p className="text-green-600 text-sm text-center italic">
               {treatment.note}
             </p>
           )}
 
           {/* Price */}
           {treatment.currentPrice && (
-            <div className="mt-auto pt-3 text-center">
-              <p className="text-green-700 font-bold text-xl">
+            <div className="mt-auto pt-4 text-center">
+              <div className="mx-auto mb-3 h-px w-16 bg-gradient-to-r from-transparent via-green-200 to-transparent" />
+              <p className="text-green-800 font-semibold text-xl tracking-wide">
                 {treatment.currentPrice}
               </p>
-              {hasNewPrice && (
-                <p className="text-green-500 text-xs mt-1">
-                  Per 1 juli: <span className="font-semibold">{treatment.newPrice}</span>
-                </p>
-              )}
             </div>
           )}
         </div>
       </div>
-    </motion.section>
+    </motion.article>
   );
 }

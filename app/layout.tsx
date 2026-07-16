@@ -1,27 +1,38 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import { Poppins } from "next/font/google"
 import localFont from "next/font/local"
 import type React from "react"
 import SchemaOrg from "../components/schema-org"
-import { GeistSans } from "geist/font/sans"
-import { GeistMono } from "geist/font/mono"
+import MotionProvider from "@/components/MotionProvider"
+import Header from "@/components/Header"
+import IljaBio from "@/components/IljaBio"
+import Footer from "@/components/ui/Footer"
 
 const customFont = localFont({
   src: "../public/fonts/DreamAvenue.ttf",
   variable: "--font-custom",
+  display: "swap",
 })
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
+  display: "swap",
 })
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#fafaf9",
+}
 
 export const metadata: Metadata = {
   title: "Praktijk aan de Dijk | Pedicure Haarlem Noord",
   description:
-    "Pedicure praktijk in Haarlem Noord. Behandelingen vanaf €35: pedicure, spa, gellak, scrub & nagelbeugels. ✓ Persoonlijke aandacht ✓ Direct afspraak maken",
+    "Pedicure praktijk in Haarlem Noord. Pedicure vanaf €38, ook spa behandelingen, gellak, scrub & nagelbeugels. ✓ Persoonlijke aandacht ✓ Direct afspraak maken",
   metadataBase: new URL("https://praktijkaandedijk.com"),
   keywords: [
     "pedicure Haarlem",
@@ -84,7 +95,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Praktijk aan de Dijk | Pedicure Haarlem Noord",
     description:
-      "Pedicure praktijk in Haarlem Noord. Behandelingen vanaf €35. Spa, gellak, scrub en meer.",
+      "Pedicure praktijk in Haarlem Noord. Pedicure vanaf €38. Spa, gellak, scrub en meer.",
     images: ["/images/pedicure_spa_behandeling.jpg"],
   },
   alternates: {
@@ -101,14 +112,28 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="nl">
-      <head>
-        <SchemaOrg />
-      </head>
+    <html lang="nl" data-scroll-behavior="smooth">
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} ${poppins.variable} ${customFont.variable} antialiased`}
+        className={`${poppins.variable} ${customFont.variable} antialiased`}
       >
-        {children}
+        <SchemaOrg />
+        <MotionProvider>
+          <div className="relative min-h-screen bg-gradient-to-b from-stone-50 via-green-50/20 to-stone-50">
+            {/* Fixed flower background */}
+            <div
+              className="hidden md:block fixed inset-0 pointer-events-none z-0 bg-[url('/images/flower.png')] bg-no-repeat bg-left-bottom md:bg-flower-md lg:bg-flower-lg"
+              aria-hidden
+            />
+            <Header />
+            {children}
+            {/* Shared on both pages; lives in the layout so the fixed bio
+                sidebar doesn't replay its entrance on client navigation */}
+            <div className="relative z-10">
+              <IljaBio />
+              <Footer />
+            </div>
+          </div>
+        </MotionProvider>
       </body>
     </html>
   )
