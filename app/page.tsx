@@ -6,8 +6,15 @@ import SectionHeading from "@/components/SectionHeading";
 import FadeIn from "@/components/FadeIn";
 import WelcomeToast from "@/components/WelcomeToast";
 import { treatments } from "@/data/treatments";
+import { getSchedule } from "@/lib/schedule";
 
 export default function PedicureMenu() {
+  // An upcoming schedule change (data/schedule.ts) is announced in the toast too
+  const { announcement } = getSchedule();
+  const welcome = ["Welkom! Ik neem op dit moment weer nieuwe klanten aan.", announcement]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <>
       <main className="max-w-4xl mx-auto relative z-10 px-4 md:px-8 pb-[calc(2.5rem+env(safe-area-inset-bottom))] md:pb-14">
@@ -48,7 +55,7 @@ export default function PedicureMenu() {
         </section>
       </main>
 
-      <WelcomeToast />
+      <WelcomeToast message={welcome} />
     </>
   );
 }

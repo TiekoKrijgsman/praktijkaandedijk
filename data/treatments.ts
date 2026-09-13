@@ -62,13 +62,3 @@ export const treatments: Treatment[] = [
     note: "Losse behandeling",
   },
 ];
-
-export const openingHours = [
-  { day: "Maandag", time: "Gesloten", isOpen: false },
-  { day: "Dinsdag", time: "Gesloten", isOpen: false },
-  { day: "Woensdag", time: "09:00 - 17:00", isOpen: true },
-  { day: "Donderdag", time: "09:00 - 17:00", isOpen: true },
-  { day: "Vrijdag", time: "Gesloten", isOpen: false },
-  { day: "Zaterdag", time: "Gesloten", isOpen: false },
-  { day: "Zondag", time: "Gesloten", isOpen: false },
-];

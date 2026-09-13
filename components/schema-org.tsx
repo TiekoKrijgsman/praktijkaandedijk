@@ -1,4 +1,5 @@
 import { treatments } from "@/data/treatments"
+import { getSchedule, isFullTime } from "@/lib/schedule"
 
 // "€ 22,50" -> "22.50"
 function toSchemaPrice(price: string): string {
@@ -6,6 +7,9 @@ function toSchemaPrice(price: string): string {
 }
 
 export default function SchemaOrg() {
+  const schedule = getSchedule()
+  const fullTime = isFullTime()
+
   const businessSchema = {
     "@context": "https://schema.org",
     "@type": ["BeautySalon", "HealthAndBeautyBusiness"],
@@ -34,20 +38,22 @@ export default function SchemaOrg() {
       longitude: 4.640375,
     },
     hasMap: "https://www.google.com/maps?cid=15838095679361605536",
+    // Derived from data/schedule.ts so Google always sees the current days
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Wednesday", "Thursday"],
-        opens: "09:00",
-        closes: "17:00",
+        dayOfWeek: schedule.daysOfWeek,
+        opens: schedule.opens,
+        closes: schedule.closes,
       },
     ],
     employee: {
       "@type": "Person",
       name: "Ilja",
       jobTitle: "Pedicure",
-      description:
-        "Pedicure, opgeleid bij Kollaart in Haarlem. Na 33 jaar tandheelkunde omgeschoold tot pedicure.",
+      description: fullTime
+        ? "Pedicure, opgeleid bij Kollaart in Haarlem. Na 33 jaar tandheelkunde omgeschoold tot pedicure, sinds januari 2027 volledig zelfstandig."
+        : "Pedicure, opgeleid bij Kollaart in Haarlem. Na 33 jaar tandheelkunde omgeschoold tot pedicure.",
     },
     contactPoint: {
       "@type": "ContactPoint",
@@ -102,7 +108,7 @@ export default function SchemaOrg() {
         name: "Wanneer is de pedicure praktijk geopend?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Praktijk aan de Dijk is geopend op woensdag en donderdag van 09:00 tot 17:00.",
+          text: `Praktijk aan de Dijk is geopend op ${schedule.daysSentence} van ${schedule.opens} tot ${schedule.closes}.`,
         },
       },
       {

@@ -8,6 +8,11 @@ import MotionProvider from "@/components/MotionProvider"
 import Header from "@/components/Header"
 import IljaBio from "@/components/IljaBio"
 import Footer from "@/components/ui/Footer"
+import { isFullTime } from "@/lib/schedule"
+
+// Pages are prerendered, but re-rendered at most hourly so the date-driven
+// schedule (data/schedule.ts) switches over on its own, without a redeploy
+export const revalidate = 3600
 
 const customFont = localFont({
   src: "../public/fonts/DreamAvenue.ttf",
@@ -129,7 +134,7 @@ export default function RootLayout({
             {/* Shared on both pages; lives in the layout so the fixed bio
                 sidebar doesn't replay its entrance on client navigation */}
             <div className="relative z-10">
-              <IljaBio />
+              <IljaBio fullTime={isFullTime()} />
               <Footer />
             </div>
           </div>

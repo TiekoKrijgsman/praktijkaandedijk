@@ -10,7 +10,11 @@ const AUTO_DISMISS_MS = 7000;
 const STORAGE_KEY = "welcome-toast-seen-at";
 const RESHOW_AFTER_DAYS = 7;
 
-export default function WelcomeToast() {
+interface WelcomeToastProps {
+  message: string;
+}
+
+export default function WelcomeToast({ message }: WelcomeToastProps) {
   const [open, setOpen] = useState(false);
   const [paused, setPaused] = useState(false);
 
@@ -54,7 +58,7 @@ export default function WelcomeToast() {
         >
           <div className="relative overflow-hidden rounded-2xl border border-green-100 bg-white/90 backdrop-blur-md shadow-lg px-5 py-4 pr-12">
             <p className="text-green-800 text-sm md:text-base leading-snug">
-              Welkom! Ik neem op dit moment weer nieuwe klanten aan.
+              {message}
             </p>
 
             <button
