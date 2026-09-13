@@ -47,6 +47,11 @@ export const treatments: Treatment[] = [
     note: "Losse behandeling (voeten)",
   },
   {
+    title: "Verwaarloosde Voeten",
+    currentPrice: "€ 45",
+    description: "Uitgebreide pedicure behandeling voor voeten die lange tijd geen verzorging hebben gehad",
+  },
+  {
     title: "Likdoorn Verwijderen",
     currentPrice: "€ 15",
     note: "Losse behandeling",
