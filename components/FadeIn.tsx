@@ -1,41 +1,55 @@
 "use client";
 
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
-import { DUR, EASE, VIEWPORT } from "@/lib/motion";
+import { useEffect, useRef, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 interface FadeInProps {
   children: ReactNode;
+  /** Seconds */
   delay?: number;
-  direction?: "up" | "down" | "left" | "right" | "none";
   className?: string;
-  duration?: number;
 }
 
-const directionOffset = {
-  up: { y: 14 },
-  down: { y: -14 },
-  left: { x: 14 },
-  right: { x: -14 },
-  none: {},
-};
+/**
+ * Fades content in with the CSS `enter` animation. The server HTML is never
+ * hidden, so the page is readable before (or without) JavaScript. Only content
+ * still below the screen once JavaScript runs is held back until it scrolls in.
+ */
+export default function FadeIn({ children, delay = 0, className }: FadeInProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
-export default function FadeIn({
-  children,
-  delay = 0,
-  direction = "up",
-  className,
-  duration = DUR.base,
-}: FadeInProps) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    const show = () => {
+      // Restoring the stylesheet's animation starts it again from the beginning
+      el.style.opacity = "";
+      el.style.animationName = "";
+    };
+    el.style.opacity = "0";
+    el.style.animationName = "none";
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        show();
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -40px 0px" }
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      show();
+    };
+  }, []);
+
   return (
-    <motion.div
-      initial={{ opacity: 0, ...directionOffset[direction] }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={VIEWPORT}
-      transition={{ duration, delay, ease: EASE }}
-      className={className}
-    >
+    <div ref={ref} className={cn("enter", className)} style={{ animationDelay: `${delay}s` }}>
       {children}
-    </motion.div>
+    </div>
   );
 }

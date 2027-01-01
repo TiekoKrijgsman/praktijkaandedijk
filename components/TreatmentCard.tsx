@@ -1,10 +1,7 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
 import type { Treatment } from "@/data/treatments";
 import { Sparkles } from "lucide-react";
-import { DUR, EASE, VIEWPORT } from "@/lib/motion";
+import FadeIn from "@/components/FadeIn";
 
 interface TreatmentCardProps {
   treatment: Treatment;
@@ -13,14 +10,8 @@ interface TreatmentCardProps {
 
 export default function TreatmentCard({ treatment, index }: TreatmentCardProps) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={VIEWPORT}
-      transition={{ duration: DUR.base, ease: EASE, delay: (index % 2) * 0.1 }}
-      className="group relative h-full"
-    >
-      <div className="relative h-full flex flex-col bg-white/60 backdrop-blur-sm border border-green-100 rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-lg hover:bg-white/80 hover:-translate-y-0.5 transition-[background-color,box-shadow,transform] duration-300 ease-out">
+    <FadeIn delay={(index % 2) * 0.1} className="group relative h-full">
+      <article className="relative h-full flex flex-col bg-white/60 backdrop-blur-sm border border-green-100 rounded-2xl overflow-hidden shadow-soft hover:shadow-soft-lg hover:bg-white/80 hover:-translate-y-0.5 transition-[background-color,box-shadow,transform] duration-300 ease-out">
         {/* Treatment image */}
         {treatment.image && (
           <div className="relative w-full h-40 md:h-44 overflow-hidden">
@@ -91,7 +82,7 @@ export default function TreatmentCard({ treatment, index }: TreatmentCardProps) 
             </div>
           )}
         </div>
-      </div>
-    </motion.article>
+      </article>
+    </FadeIn>
   );
 }

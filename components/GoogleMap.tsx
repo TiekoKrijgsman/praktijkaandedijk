@@ -1,19 +1,10 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
-import { DUR, EASE, VIEWPORT } from "@/lib/motion";
+import FadeIn from "@/components/FadeIn";
 
 export default function GoogleMap() {
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={VIEWPORT}
-      transition={{ duration: DUR.base, ease: EASE, delay: 0.15 }}
-      className="text-center mt-10"
-    >
+    <FadeIn delay={0.15} className="text-center mt-10">
       <SectionHeading title="Locatie" icon={MapPin} className="mb-6" />
 
       <div className="bg-white/60 backdrop-blur-sm rounded-2xl border border-green-100 overflow-hidden shadow-soft">
@@ -38,6 +29,6 @@ export default function GoogleMap() {
         <MapPin className="w-4 h-4 text-green-500 shrink-0" aria-hidden />
         Slaperdijkweg 106, 2026 BL Haarlem
       </a>
-    </motion.section>
+    </FadeIn>
   );
 }

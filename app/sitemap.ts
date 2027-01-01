@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { SITE_URL } from "@/lib/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Evaluated once at `next build`, so it stays truthful for every deploy
@@ -6,13 +7,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: "https://praktijkaandedijk.com",
+      url: SITE_URL,
       lastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: "https://praktijkaandedijk.com/contact",
+      url: `${SITE_URL}/contact`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,

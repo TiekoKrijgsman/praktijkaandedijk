@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { DUR, EASE, VIEWPORT } from "@/lib/motion";
+import FadeIn from "@/components/FadeIn";
 
 function BioCard({ imgSize, fullTime }: { imgSize: string; fullTime: boolean }) {
   return (
@@ -44,29 +41,21 @@ export default function IljaBio({ fullTime = false }: IljaBioProps) {
   return (
     <>
       {/* Inline card (mobile t/m laptop) — boven de footer */}
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={VIEWPORT}
-        transition={{ duration: DUR.base, ease: EASE }}
-        className="block min-[1440px]:hidden mt-10 mb-6 px-4"
-      >
+      <FadeIn className="block min-[1440px]:hidden mt-10 mb-6 px-4">
         <div className="flex flex-col items-center bg-white/60 backdrop-blur-sm rounded-2xl border border-green-100 p-6 max-w-md mx-auto shadow-soft">
           <BioCard imgSize="w-28 h-28" fullTime={fullTime} />
         </div>
-      </motion.div>
+      </FadeIn>
 
       {/* Fixed sidebar, only on screens wide enough that it clears the content column */}
-      <motion.div
-        initial={{ opacity: 0, x: 24 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, delay: 0.7, ease: EASE }}
-        className="hidden min-[1440px]:flex fixed bottom-6 right-8 z-30 flex-col items-center"
+      <div
+        style={{ animationDelay: "0.7s" }}
+        className="enter [--enter-x:24px] [--enter-y:0px] hidden min-[1440px]:flex fixed bottom-6 right-8 z-30 flex-col items-center"
       >
         <div className="bg-white/80 backdrop-blur-md rounded-2xl border border-green-100 p-5 shadow-soft-lg w-[260px]">
           <BioCard imgSize="w-40 h-40" fullTime={fullTime} />
         </div>
-      </motion.div>
+      </div>
     </>
   );
 }
