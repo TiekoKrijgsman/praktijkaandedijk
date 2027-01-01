@@ -8,6 +8,7 @@ import MotionProvider from "@/components/MotionProvider"
 import Header from "@/components/Header"
 import IljaBio from "@/components/IljaBio"
 import Footer from "@/components/ui/Footer"
+import { pedicure } from "@/lib/prices"
 import { isFullTime } from "@/lib/schedule"
 
 // Pages are prerendered, but re-rendered at most hourly so the date-driven
@@ -37,12 +38,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Praktijk aan de Dijk | Pedicure Haarlem Noord",
   description:
-    "Pedicure praktijk in Haarlem Noord. Pedicure vanaf €38, ook spa behandelingen, gellak, scrub & nagelbeugels. ✓ Persoonlijke aandacht ✓ Direct afspraak maken",
+    `Pedicure praktijk in Haarlem Noord. Pedicure vanaf ${pedicure.price}, ook spa behandelingen, gellak, scrub & nagelbeugels. ✓ Persoonlijke aandacht ✓ Direct afspraak maken`,
   metadataBase: new URL("https://praktijkaandedijk.com"),
   keywords: [
     "pedicure Haarlem",
     "pedicure Haarlem Noord",
-    "cosmetische pedicure Haarlem",
     "voetverzorging Haarlem",
     "voetzorg Haarlem",
     "spa behandeling voeten",
@@ -59,7 +59,6 @@ export const metadata: Metadata = {
     "pedicure afspraak maken Haarlem",
     "pedicure in de buurt Haarlem",
     "wellness voeten Haarlem",
-    "cadeaubon pedicure Haarlem",
     "pedicure Santpoort",
     "pedicure IJmuiden",
     "pedicure Driehuis",
@@ -100,7 +99,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Praktijk aan de Dijk | Pedicure Haarlem Noord",
     description:
-      "Pedicure praktijk in Haarlem Noord. Pedicure vanaf €38. Spa, gellak, scrub en meer.",
+      `Pedicure praktijk in Haarlem Noord. Pedicure vanaf ${pedicure.price}. Spa, gellak, scrub en meer.`,
     images: ["/images/pedicure_spa_behandeling.jpg"],
   },
   alternates: {

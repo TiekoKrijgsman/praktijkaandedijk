@@ -1,4 +1,5 @@
 import { treatments } from "@/data/treatments"
+import { pedicure, spa } from "@/lib/prices"
 import { getSchedule, isFullTime } from "@/lib/schedule"
 
 // "€ 22,50" -> "22.50"
@@ -100,7 +101,7 @@ export default function SchemaOrg() {
         name: "Wat kost een pedicure behandeling in Haarlem?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Een pedicure behandeling bij Praktijk aan de Dijk kost €38. Een uitgebreide spa behandeling (75 minuten) kost €75.",
+          text: `Een pedicure behandeling bij Praktijk aan de Dijk kost ${pedicure.price}. Een uitgebreide spa behandeling${spa.time ? ` (${spa.time})` : ""} kost ${spa.price}.`,
         },
       },
       {
