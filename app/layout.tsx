@@ -10,6 +10,7 @@ import IljaBio from "@/components/IljaBio"
 import Footer from "@/components/ui/Footer"
 import { pedicure } from "@/lib/prices"
 import { isFullTime } from "@/lib/schedule"
+import { SITE_URL, shareImage } from "@/lib/site"
 
 // Pages are prerendered, but re-rendered at most hourly so the date-driven
 // schedule (data/schedule.ts) switches over on its own, without a redeploy
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   title: "Praktijk aan de Dijk | Pedicure Haarlem Noord",
   description:
     `Pedicure praktijk in Haarlem Noord. Pedicure vanaf ${pedicure.price}, ook spa behandelingen, gellak, scrub & nagelbeugels. ✓ Persoonlijke aandacht ✓ Direct afspraak maken`,
-  metadataBase: new URL("https://praktijkaandedijk.com"),
+  metadataBase: new URL(SITE_URL),
   keywords: [
     "pedicure Haarlem",
     "pedicure Haarlem Noord",
@@ -71,18 +72,11 @@ export const metadata: Metadata = {
     title: "Praktijk aan de Dijk | Pedicure Haarlem Noord",
     description:
       "Pedicure praktijk in Haarlem Noord. Pedicure, spa behandelingen, gellak en scrub. Direct een afspraak maken!",
-    url: "https://praktijkaandedijk.com",
+    url: SITE_URL,
     siteName: "Praktijk aan de Dijk",
     locale: "nl_NL",
     type: "website",
-    images: [
-      {
-        url: "/images/pedicure_spa_behandeling.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Praktijk aan de Dijk - Pedicure in Haarlem Noord",
-      },
-    ],
+    images: [shareImage],
   },
   robots: {
     index: true,
@@ -100,10 +94,10 @@ export const metadata: Metadata = {
     title: "Praktijk aan de Dijk | Pedicure Haarlem Noord",
     description:
       `Pedicure praktijk in Haarlem Noord. Pedicure vanaf ${pedicure.price}. Spa, gellak, scrub en meer.`,
-    images: ["/images/pedicure_spa_behandeling.jpg"],
+    images: [shareImage.url],
   },
   alternates: {
-    canonical: "https://praktijkaandedijk.com",
+    canonical: SITE_URL,
   },
   verification: {
     google: "Dd97IZcnzJzOGtO7cPilyXKMGUSw-Txeo9MLDgRkqcY",
@@ -125,7 +119,7 @@ export default function RootLayout({
           <div className="relative min-h-screen bg-gradient-to-b from-stone-50 via-green-50/20 to-stone-50">
             {/* Fixed flower background */}
             <div
-              className="hidden md:block fixed inset-0 pointer-events-none z-0 bg-[url('/images/flower.png')] bg-no-repeat bg-left-bottom md:bg-flower-md lg:bg-flower-lg"
+              className="hidden md:block fixed inset-0 pointer-events-none z-0 bg-[url('/images/flower.webp')] bg-no-repeat bg-left-bottom md:bg-flower-md lg:bg-flower-lg"
               aria-hidden
             />
             <Header />

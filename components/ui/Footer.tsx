@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 import FadeIn from "@/components/FadeIn";

@@ -1,6 +1,7 @@
 import { treatments } from "@/data/treatments"
 import { pedicure, spa } from "@/lib/prices"
 import { getSchedule, isFullTime } from "@/lib/schedule"
+import { SITE_URL, shareImage } from "@/lib/site"
 
 // "€ 22,50" -> "22.50"
 function toSchemaPrice(price: string): string {
@@ -17,9 +18,9 @@ export default function SchemaOrg() {
     name: "Praktijk aan de Dijk",
     description:
       "Pedicure praktijk (niet medisch) in Haarlem Noord. Gespecialiseerd in pedicure behandelingen, spa behandelingen, gellak en nagelbeugels. Persoonlijke aandacht aan de Slaperdijkweg.",
-    image: "https://praktijkaandedijk.com/images/pedicure_spa_behandeling.jpg",
-    "@id": "https://praktijkaandedijk.com",
-    url: "https://praktijkaandedijk.com",
+    image: `${SITE_URL}${shareImage.url}`,
+    "@id": SITE_URL,
+    url: SITE_URL,
     telephone: "+31619003480",
     email: "Aandedijkpedicure@gmail.com",
     priceRange: "€€",
